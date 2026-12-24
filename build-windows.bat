@@ -39,22 +39,22 @@ echo Running tests...
 build\RoboPitchTest_artefacts\Release\RoboPitchTest.exe snapshots
 if errorlevel 1 ( echo [ERROR] Tests failed - not installing. & pause & exit /b 1 )
 
-set "SRC=build\RoboPitch_artefacts\Release\VST3\Yellum RoboPitch.vst3"
+set "SRC=build\RoboPitch_artefacts\Release\VST3\Yellow Belly RoboPitch.vst3"
 build\HostCheck_artefacts\Release\HostCheck.exe "%SRC%"
 if errorlevel 1 ( echo [ERROR] Host check failed - not installing. & pause & exit /b 1 )
 
 set "DEST=%CommonProgramFiles%\VST3"
-xcopy /E /I /Y "%SRC%" "%DEST%\Yellum RoboPitch.vst3\" >nul 2>nul
+xcopy /E /I /Y "%SRC%" "%DEST%\Yellow Belly RoboPitch.vst3\" >nul 2>nul
 if errorlevel 1 (
     echo.
-    echo [ERROR] Could not write %DEST%\Yellum RoboPitch.vst3
+    echo [ERROR] Could not write %DEST%\Yellow Belly RoboPitch.vst3
     echo   If FL Studio is open with RoboPitch loaded, close it and run this again.
     pause
     exit /b 1
 )
 
 echo.
-echo Installed to:  %DEST%\Yellum RoboPitch.vst3
-echo In FL Studio:  Options ^> Manage plugins ^> Find plugins, then search for Yellum.
+echo Installed to:  %DEST%\Yellow Belly RoboPitch.vst3
+echo In FL Studio:  Options ^> Manage plugins ^> Find plugins, then search for Yellow Belly.
 echo.
 pause

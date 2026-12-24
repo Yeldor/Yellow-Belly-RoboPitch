@@ -626,7 +626,7 @@ void RoboPitchEditor::resized()
     content.setTransform (AffineTransform::scale (scale));
     content.setBounds (0, 0, baseW, baseH);
     brand.setTransform (AffineTransform::scale (scale));
-    brand.setBounds (0, baseH, baseW, yellum::BrandBar::height);
+    brand.setBounds (0, baseH, baseW, brandkit::BrandBar::height);
     if (sizeIsUserChoice)
         proc.editorWidth.store (getWidth());
 }

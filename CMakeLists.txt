@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(RoboPitch VERSION 1.2.0 LANGUAGES C CXX)
+project(RoboPitch VERSION 1.2.1 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -32,18 +32,19 @@ if (WIN32)
     set(RP_COPY_AFTER_BUILD FALSE)   # build-windows.bat installs it instead
 endif()
 
-include(yellum/yellum.cmake)
+include(brandkit/brandkit.cmake)
 
 # The manufacturer and plugin codes never change: DAWs find the plugin in saved
 # projects by them, whatever it is called.
 juce_add_plugin(RoboPitch
     VERSION                  ${PROJECT_VERSION}
-    COMPANY_NAME             "Yellum"
+    COMPANY_NAME             "${BRAND}"
+    BUNDLE_ID                "com.yeldor.robopitch"
     PLUGIN_MANUFACTURER_CODE Trst
     PLUGIN_CODE              Rbpt
     FORMATS                  VST3 AU Standalone
-    PRODUCT_NAME             "Yellum RoboPitch"
-    ICON_BIG                 "${CMAKE_CURRENT_SOURCE_DIR}/yellum/farmer-icon.png"
+    PRODUCT_NAME             "${BRAND} RoboPitch"
+    ICON_BIG                 "${CMAKE_CURRENT_SOURCE_DIR}/brandkit/farmer-icon.png"
     IS_SYNTH                 FALSE
     NEEDS_MIDI_INPUT         FALSE
     NEEDS_MIDI_OUTPUT        FALSE
@@ -72,8 +73,8 @@ set(RP_DEFS
 
 target_compile_definitions(RoboPitch PUBLIC ${RP_DEFS})
 
-set(RP_BRAND PRODUCT "Yellum RoboPitch" REPO Yellum-RoboPitch KEY robopitch-win64)
-yellum_brand(RoboPitch ${RP_BRAND})
+set(RP_BRAND PRODUCT "${BRAND} RoboPitch" REPO ${BRAND_SLUG}-RoboPitch KEY robopitch-win64)
+brandkit_add(RoboPitch ${RP_BRAND})
 
 target_link_libraries(RoboPitch
     PRIVATE
@@ -96,7 +97,7 @@ if (RP_BUILD_TOOLS)
     juce_generate_juce_header(RoboPitchTest)
     target_sources(RoboPitchTest PRIVATE Tools/RoboPitchTest.cpp ${RP_SOURCES})
     target_include_directories(RoboPitchTest PRIVATE Source)
-    yellum_brand(RoboPitchTest ${RP_BRAND})
+    brandkit_add(RoboPitchTest ${RP_BRAND})
     target_compile_definitions(RoboPitchTest PUBLIC
         ${RP_DEFS}
         JUCE_STANDALONE_APPLICATION=1

@@ -167,7 +167,7 @@ int main (int argc, char** argv)
     const auto& desc = *found[0];
     std::cout << "  name=" << desc.name << "  vendor=" << desc.manufacturerName << "  version=" << desc.version
               << "  category=" << desc.category << "  ins=" << desc.numInputChannels << " outs=" << desc.numOutputChannels << "\n";
-    CHECK (desc.name == "Yellum RoboPitch" && ! desc.isInstrument, "identifies as an effect called Yellum RoboPitch");
+    CHECK (desc.name == "Yellow Belly RoboPitch" && ! desc.isInstrument, "identifies as an effect called Yellow Belly RoboPitch");
 
     const double sr = 44100.0;
     const int block = 512;

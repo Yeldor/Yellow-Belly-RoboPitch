@@ -1,20 +1,20 @@
-<p align="center"><img src="yellum/farmer.png" alt="Yellum: a farmer asleep on a couch with his belly out" width="420"></p>
+<p align="center"><img src="brandkit/farmer.png" alt="Yellow Belly: a farmer asleep on a couch with his belly out" width="420"></p>
 
-# Yellum RoboPitch
+# Yellow Belly RoboPitch
 
 Step-sequenced pitch automation effect with a pitch wheel, 32 steps, glide curves and 26 presets.
 
-**[Download the latest version](https://github.com/Yeldor/Yellum-RoboPitch/releases/latest)** (Windows 64-bit, VST3)
+**[Download the latest version](https://github.com/Yeldor/Yellow-Belly-RoboPitch/releases/latest)** (Windows 64-bit, VST3)
 
 ![Screenshot](docs/screenshot.png)
 
 ## Install
 
 1. Close your DAW.
-2. Copy the `Yellum RoboPitch.vst3` folder from the zip into `C:\Program Files\Common Files\VST3`.
+2. Copy the `Yellow Belly RoboPitch.vst3` folder from the zip into `C:\Program Files\Common Files\VST3`.
 3. Open your DAW and rescan plugins. In FL Studio: *Options > Manage plugins > Find more plugins*.
 
-Every plugin in the family starts with **Yellum**, so searching for that finds them all.
+Every plugin in the family starts with **Yellow Belly**, so searching for that finds them all.
 
 ## Update
 
@@ -76,10 +76,10 @@ automatically if there's no local copy.
 Close your DAW first, because it locks a loaded .vst3.
 
 - `RoboPitchTest [dir]` checks pitch accuracy, glide curves, precision ranges, intensity, the step engine, snapping, all presets, the state round trip (including 1.0.0 projects) and CPU use. It also writes editor PNGs, one per theme.
-- `HostCheck <Yellum RoboPitch.vst3>` loads the built binary through JUCE's VST3 host the way a DAW does.
+- `HostCheck <Yellow Belly RoboPitch.vst3>` loads the built binary through JUCE's VST3 host the way a DAW does.
 
 The version lives in `CMakeLists.txt` (`project(RoboPitch VERSION ...)`) and shows in the status panel, the About screen and the
-Yellum strip. The MSVC runtime is linked statically, so the plugin needs no VC++ redistributable.
+brand strip. The MSVC runtime is linked statically, so the plugin needs no VC++ redistributable.
 
 macOS: the same CMake project should build AU + VST3 there, but that hasn't been tried yet.
 
@@ -87,7 +87,8 @@ macOS: the same CMake project should build AU + VST3 there, but that hasn't been
 
 | Version | Contents |
 |---|---|
-| 1.2.0 | Renamed Yellum RoboPitch, one-click UPDATE button. Fixed: the DAW could stay running in the background after closing |
+| 1.2.1 | Renamed Yellow Belly RoboPitch |
+| 1.2.0 | New logo, one-click UPDATE button. Fixed: the DAW could stay running in the background after closing |
 | 1.1.1 | same features as 1.1.0; MSVC runtime linked statically |
 | 1.1.0 | CPU fix, glide %/curve, FINE precision limits, INTENSITY, themes, 26 presets |
 | 1.0.0 | first release |

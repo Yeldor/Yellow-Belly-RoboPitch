@@ -7,7 +7,7 @@
 #include "WaveScope.h"
 #include "StepSequencer.h"
 #include "PresetBar.h"
-#include "YellumBar.h"
+#include "BrandBar.h"
 
 //==============================================================================
 /** Rotary knob with its name above and live value below. */
@@ -68,7 +68,7 @@ class RoboPitchEditor : public juce::AudioProcessorEditor
 {
 public:
     static constexpr int baseW = 1120, baseH = 700;                        // the instrument itself
-    static constexpr int fullH = baseH + yellum::BrandBar::height;         // with the Yellum strip under it
+    static constexpr int fullH = baseH + brandkit::BrandBar::height;         // with the brand strip under it
 
     explicit RoboPitchEditor (RoboPitchProcessor&);
     ~RoboPitchEditor() override;
@@ -137,7 +137,7 @@ private:
     RoboPitchProcessor& proc;
     RoboLookAndFeel laf;
     Content content;
-    yellum::BrandBar brand;
+    brandkit::BrandBar brand;
     juce::VBlankAttachment vblank;
     double lastTimestamp = 0.0, lastTick = 0.0;
     bool sizeIsUserChoice = false;
