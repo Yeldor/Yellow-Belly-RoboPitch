@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(RoboPitch VERSION 1.2.1 LANGUAGES C CXX)
+# The oldest macOS it runs on: every Apple silicon Mac, and Intel ones back to about 2014. Windows ignores this.
+set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Oldest macOS supported")
+
+project(RoboPitch VERSION 1.3.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -27,11 +30,6 @@ else()
     FetchContent_MakeAvailable(JUCE)
 endif()
 
-set(RP_COPY_AFTER_BUILD TRUE)
-if (WIN32)
-    set(RP_COPY_AFTER_BUILD FALSE)   # build-windows.bat installs it instead
-endif()
-
 include(brandkit/brandkit.cmake)
 
 # The manufacturer and plugin codes never change: DAWs find the plugin in saved
@@ -50,7 +48,7 @@ juce_add_plugin(RoboPitch
     NEEDS_MIDI_OUTPUT        FALSE
     VST3_CATEGORIES          Fx "Pitch Shift"
     AU_MAIN_TYPE             kAudioUnitType_Effect
-    COPY_PLUGIN_AFTER_BUILD  ${RP_COPY_AFTER_BUILD})
+    COPY_PLUGIN_AFTER_BUILD  FALSE)
 
 juce_generate_juce_header(RoboPitch)
 
@@ -117,7 +115,7 @@ if (RP_BUILD_TOOLS)
             juce::juce_recommended_warning_flags)
 endif()
 
-if (RP_BUILD_TOOLS)
+if (RP_BUILD_TOOLS AND WIN32)
     # Loads the built .vst3 through JUCE's VST3 host, the way a DAW does.
     juce_add_console_app(HostCheck PRODUCT_NAME "HostCheck")
     juce_generate_juce_header(HostCheck)

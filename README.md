@@ -4,15 +4,27 @@
 
 Step-sequenced pitch automation effect with a pitch wheel, 32 steps, glide curves and 26 presets.
 
-**[Download the latest version](https://github.com/Yeldor/Yellow-Belly-RoboPitch/releases/latest)** (Windows 64-bit, VST3)
+**[Download the latest version](https://github.com/Yeldor/Yellow-Belly-RoboPitch/releases/latest)** (Windows 64-bit: VST3. macOS 11 or newer, Apple silicon and Intel: VST3 and Audio Unit)
 
 ![Screenshot](docs/screenshot.png)
 
 ## Install
 
+### Windows
+
 1. Close your DAW.
 2. Copy the `Yellow Belly RoboPitch.vst3` folder from the zip into `C:\Program Files\Common Files\VST3`.
 3. Open your DAW and rescan plugins. In FL Studio: *Options > Manage plugins > Find more plugins*.
+
+### Mac
+
+1. Close your DAW and unzip the `-mac` download.
+2. Open Terminal, type `bash` and a space, drag `install.sh` from the unzipped folder onto the window, and press Return.
+3. Open your DAW and rescan plugins.
+
+It installs the VST3 and the Audio Unit into `~/Library/Audio/Plug-Ins`. The Terminal step is needed because Apple charges developers a
+yearly fee to vouch for their downloads. This free plugin isn't registered, so macOS blocks it until its "downloaded from the
+internet" mark is removed, which [`install.sh`](brandkit/mac-install.sh) does. The zip's read-me explains how to do it by hand.
 
 Every plugin in the family starts with **Yellow Belly**, so searching for that finds them all.
 
@@ -20,6 +32,7 @@ Every plugin in the family starts with **Yellow Belly**, so searching for that f
 
 Press the yellow **UPDATE** button at the bottom of the plugin, then restart your DAW. The button fetches the newest
 release from this page, checks its SHA-256 and swaps the plugin file. It contacts GitHub only when you press it.
+On a Mac it updates the VST3 and the Audio Unit together.
 
 ## Controls
 
@@ -35,7 +48,7 @@ release from this page, checks its SHA-256 and swaps the plugin file. It contact
 | **Grain** | Shifter window, 15–200 ms. Small is tight and robotic; large is smooth. Latency (half the grain plus 8 ms) is reported for PDC. |
 | **Mix / Output** | Dry/wet (phase-aligned, no comb filtering) and output level. |
 | **Dice** | STEPS / TIME / RANGE / ALL randomise that section. Mix, output and intensity are never touched. |
-| **Theme** | Neon, Mono Cyan, Amber CRT, Graphite, Mint Night, Rose. Saved globally in `%APPDATA%\RoboPitch\RoboPitch.settings`. |
+| **Theme** | Neon, Mono Cyan, Amber CRT, Graphite, Mint Night, Rose. Saved globally in `%APPDATA%\RoboPitch\RoboPitch.settings` (Mac: `~/Library/Application Support/RoboPitch`). |
 | **Time glass** | Top bulb = input spectrum, bottom = output spectrum, sand = one pattern cycle; flips on slow cycles. Drag to spin, double-click to flip. |
 | **Live wave** | Output waveform coloured by applied pitch, with the pitch curve on top. Click to freeze, scroll to zoom, hover to read. |
 
@@ -81,12 +94,15 @@ Close your DAW first, because it locks a loaded .vst3.
 The version lives in `CMakeLists.txt` (`project(RoboPitch VERSION ...)`) and shows in the status panel, the About screen and the
 brand strip. The MSVC runtime is linked statically, so the plugin needs no VC++ redistributable.
 
-macOS: the same CMake project should build AU + VST3 there, but that hasn't been tried yet.
+macOS: install the Xcode command line tools, CMake and Ninja, then run `bash brandkit/mac-build.sh`. It builds the VST3 and Audio
+Unit for Apple silicon and Intel and puts the zip in `dist/mac`. The downloads are built by
+[GitHub's own Macs](.github/workflows/mac.yml), which also install them and run `auval` and `pluginval` on three kinds of Mac.
 
 ## Versions
 
 | Version | Contents |
 |---|---|
+| 1.3.0 | macOS version: VST3 and Audio Unit, Apple silicon and Intel |
 | 1.2.1 | Renamed Yellow Belly RoboPitch |
 | 1.2.0 | New logo, one-click UPDATE button. Fixed: the DAW could stay running in the background after closing |
 | 1.1.1 | same features as 1.1.0; MSVC runtime linked statically |
