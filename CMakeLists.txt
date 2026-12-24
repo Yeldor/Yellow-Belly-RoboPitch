@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.22)
 # The oldest macOS it runs on: every Apple silicon Mac, and Intel ones back to about 2014. Windows ignores this.
 set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Oldest macOS supported")
 
-project(RoboPitch VERSION 1.3.0 LANGUAGES C CXX)
+project(RoboPitch VERSION 1.3.1 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

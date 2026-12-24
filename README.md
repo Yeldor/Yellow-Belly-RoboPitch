@@ -4,7 +4,9 @@
 
 Step-sequenced pitch automation effect with a pitch wheel, 32 steps, glide curves and 26 presets.
 
-**[Download the latest version](https://github.com/Yeldor/Yellow-Belly-RoboPitch/releases/latest)** (Windows 64-bit: VST3. macOS 11 or newer, Apple silicon and Intel: VST3 and Audio Unit)
+**[Download the latest version](https://github.com/Yeldor/Yellow-Belly-RoboPitch/releases/latest)** (Windows 64-bit: VST®3. macOS 11 or newer, Apple silicon and Intel: VST3 and Audio Unit)
+
+<img src="docs/vst-compatible.png" alt="VST Compatible" width="110">
 
 ![Screenshot](docs/screenshot.png)
 
@@ -109,7 +111,11 @@ Unit for Apple silicon and Intel and puts the zip in `dist/mac`. The downloads a
 | 1.1.0 | CPU fix, glide %/curve, FINE precision limits, INTENSITY, themes, 26 presets |
 | 1.0.0 | first release |
 
-## Licence
+## Licence, terms and privacy
 
-[AGPL-3.0](LICENSE), because it is built with the open-source edition of [JUCE](https://juce.com). Provided as is, without
-warranty. VST is a trademark of Steinberg Media Technologies GmbH.
+- **Licence:** [AGPL-3.0](LICENSE), because it is built with the open-source edition of [JUCE](https://juce.com).
+- **Terms:** it is free and provided as is, without warranty. You use it at your own risk. [Read the terms](TERMS.md).
+- **Privacy:** it collects nothing. [Read the privacy policy](PRIVACY.md).
+- **Credits:** [licences of the code by other people](THIRD-PARTY-NOTICES.txt) that is built in.
+
+VST is a registered trademark of Steinberg Media Technologies GmbH.
