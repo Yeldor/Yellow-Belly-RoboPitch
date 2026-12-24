@@ -96,7 +96,7 @@ brand strip. The MSVC runtime is linked statically, so the plugin needs no VC++ 
 
 macOS: install the Xcode command line tools, CMake and Ninja, then run `bash brandkit/mac-build.sh`. It builds the VST3 and Audio
 Unit for Apple silicon and Intel and puts the zip in `dist/mac`. The downloads are built by
-[GitHub's own Macs](.github/workflows/mac.yml), which also install them and run `auval` and `pluginval` on three kinds of Mac.
+[GitHub's own Macs](.github/workflows/mac.yml), which also install them and run `auval` and `pluginval` on Apple silicon and Intel.
 
 ## Versions
 
